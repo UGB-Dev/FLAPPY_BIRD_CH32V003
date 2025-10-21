@@ -13,7 +13,7 @@
 
 int main(void){
     Delay_Init();
-    I2C_SOFT_Init(200000); // I2C a 100 Kb/s
+    I2C_SOFT_Init(200000); // I2C a 200 Kb/s
     Delay_Ms(1000);
     OLED_Init();
     OLED_Clear();

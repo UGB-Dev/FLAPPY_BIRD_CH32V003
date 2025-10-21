@@ -19,6 +19,10 @@ const uint16_t Bird_DOWN[] = {
     11, 10, 0x00F8, 0x0104, 0x0272, 0x0281, 0x0281, 0x0261, 0x0209, 0x0102, 0x00FC, 0x0070, 0x0020
 };
 
+/***************************************************************
+*   @fn FLAPPY_BIRD_Init
+*   Inicializa los valores del juego y perifericos
+****************************************************************/
 void FLAPPY_BIRD_Init(void){
     /* INICIALIZACION DEl JUGADOR */
     Jugador = (Player){{15, 10} , {0, 1}, 4};
@@ -33,6 +37,10 @@ void FLAPPY_BIRD_Init(void){
     GPIOC -> CFGLR |= GPIO_CFGLR_CNF0_1;
 }
 
+/***************************************************************
+*   @fn FLAPPY_BIRD_Dibujar
+*   Envia los datos al buffer para posteriormente enviarse al OLED
+****************************************************************/
 void FLAPPY_BIRD_Dibujar(void){
     /* CARGA EL CONTORNO EN BUFFER */
     OLED_Cuadrado(0, 0, Width-1, Height-1);
@@ -82,6 +90,10 @@ void FLAPPY_BIRD_Dibujar(void){
     OLED_Clear(); // Borra el contenido del buffer
 }
 
+/***************************************************************
+*   @fn FLAPPY_BIRD_Actualizar_Var
+*   Actualiza las posiciones del ave asi como los obstaculos
+****************************************************************/
 void FLAPPY_BIRD_Actualizar_Var(void){
     /* ACTUALIZA LA POSICION (X,Y) DEL JUGADOR DE ACUERDO AL VECTOR VELOCIDAD */
     Jugador.Posicion.Y += Jugador.Velocidad.Y; 
@@ -126,6 +138,11 @@ void FLAPPY_BIRD_Actualizar_Var(void){
         } */     
 }
 
+/***************************************************************
+*   @fn FLAPPY_BIRD_Gen_Obstaculo
+*   Genera los obstaculos con una separcion especifica, se usa cada vez
+*   que reinicia el juego o que el jugador perdio 
+****************************************************************/
 void FLAPPY_BIRD_Gen_Obstaculo(void){
     if (Cont_Pos<121) {
         for (uint8_t i=0; i<N_Obstaculo; i++){
@@ -138,12 +155,21 @@ void FLAPPY_BIRD_Gen_Obstaculo(void){
     }
 }
 
+/***************************************************************
+*   @fn FLAPPY_BIRD_Colision_Borde
+*   Determina si el ave esta fuera de los limites del contorno en el eje Y 
+****************************************************************/
 void FLAPPY_BIRD_Colision_Borde(void){
     /* COLISION EN BORDES DEL EJE Y */
     if (Jugador.Posicion.Y > 57.0) { Jugador.Posicion.Y = 57; }
     else if(Jugador.Posicion.Y < 6.0){ Jugador.Posicion.Y = 6; }
 }
 
+/***************************************************************
+*   @fn FLAPPY_BIRD_Colision_Ave_Obstaculo
+*   Determina si el ave ha colisionado con el obstaculo o que el ave 
+*   paso con exito para inscrementar el puntaje 
+****************************************************************/
 void FLAPPY_BIRD_Colision_Ave_Obstaculo(void){
     for (uint8_t i=0; i<N_Obstaculo; i++){
         /* DETERMINA LA COLISION EN EL CONTORNO DE LOS OBSTACULOS */
